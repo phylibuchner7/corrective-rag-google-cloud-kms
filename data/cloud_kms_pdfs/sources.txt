@@ -1,0 +1,27 @@
+Cloud KMS documentation pages used by this project
+==================================================
+
+Source: Google Cloud documentation, https://docs.cloud.google.com/kms/docs
+License: Content licensed by Google under the Creative Commons Attribution 4.0 License
+(https://creativecommons.org/licenses/by/4.0/). Code samples are licensed under the Apache 2.0 License.
+These PDFs are unmodified printouts of the pages below.
+
+Date saved: December 3, 2026 (fill in when you save the PDFs)
+
+Core pages
+----------
+01_overview.pdf            https://docs.cloud.google.com/kms/docs/key-management-service
+02_object_hierarchy.pdf    https://docs.cloud.google.com/kms/docs/object-hierarchy
+03_protection_levels.pdf   https://docs.cloud.google.com/kms/docs/protection-levels
+04_key_rotation.pdf        https://docs.cloud.google.com/kms/docs/key-rotation
+05_key_states.pdf          https://docs.cloud.google.com/kms/docs/key-states
+06_cmek.pdf                https://docs.cloud.google.com/kms/docs/cmek
+07_ekm.pdf                 https://docs.cloud.google.com/kms/docs/ekm
+08_key_import.pdf          https://docs.cloud.google.com/kms/docs/key-import
+09_autokey.pdf             https://docs.cloud.google.com/kms/docs/autokey-overview
+
+Optional pages (delete the lines for any you do not save)
+---------------------------------------------------------
+10_rotate_key.pdf          https://docs.cloud.google.com/kms/docs/rotate-key
+11_destroy_restore.pdf     https://docs.cloud.google.com/kms/docs/destroy-restore
+12_deep_dive.pdf           https://docs.cloud.google.com/security/key-management-deep-dive
