@@ -1,0 +1,14 @@
+# Secrets: never commit your API keys
+.env
+
+# LanceDB index (rebuilt by the notebook)
+lancedb_data/
+
+# Python and Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
+
+# Virtual environments
+crag_env/
+.venv/
+venv/
