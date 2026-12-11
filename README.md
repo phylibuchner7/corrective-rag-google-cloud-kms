@@ -110,7 +110,35 @@ It also compares the CRAG system with a basic RAG system on the same question.
 
 ## Results
 
-Coming soon.
+I ran the 20 test questions using gpt-4o-mini.
+
+17 of 20 questions (85%) took the path I expected:
+
+| Expected result | Matched |
+|---|---|
+| CORRECT (the documentation answers it) | 12 of 12 |
+| AMBIGUOUS (the documentation partly answers it) | 3 of 4 |
+| INCORRECT (the documentation doesn't cover it) | 2 of 4 |
+
+I also checked the answers. For the 12 questions the documentation covers, all 12 answers were correct and cited the right Cloud KMS page.
+
+### The three misses
+
+- **Rotating a key in Azure Key Vault** (expected INCORRECT, got AMBIGUOUS). The grader rated Google's key rotation pages as partly relevant. They cover the same task, but for a different product. The system still went to the web and returned the correct Azure steps.
+- **PCI DSS requirements for card data** (expected INCORRECT, got AMBIGUOUS). The Cloud KMS key rotation page mentions PCI DSS, so a partial grade is reasonable. I designed this question to be borderline. The answer, drawn from web sources, was sound.
+- **Moving keys from Azure Key Vault to Cloud KMS** (expected AMBIGUOUS, got INCORRECT). After the second search, none of the retrieved chunks covered key import, so all four were graded not relevant. The answer relied on a single web source. It said the keys can't be moved and left out that Cloud KMS can import a copy of a key. This was the weakest answer.
+
+### What else I learned
+
+- The second search works. For "Can I import a key into a Cloud External Key Manager key?", the first search only partly answered it. The second search, which adds keyword matching, found the exact sentence on the key import page.
+- Results vary slightly from run to run. An earlier run scored 16 of 20 because the import question ended as AMBIGUOUS.
+
+### Next improvements
+
+- Tell the grader that a passage about a different product isn't relevant.
+- Make sure migration questions retrieve the key import pages.
+
+I didn't tune the system to these test questions, so the score reflects how it actually performs.
 
 ## Credits
 
