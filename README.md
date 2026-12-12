@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/phylibuchner7/corrective-rag-google-cloud-kms/blob/main/crag_final_project.ipynb)
 
-I built this system to answer questions about Google Cloud Key Management Service (Cloud KMS), using Google's own documentation. Before it answers, it checks whether the information it found is any good. If the documentation doesn't cover a question, it says so instead of guessing.
+I built this system to answer questions about Google Cloud Key Management Service (Cloud KMS), using Google's own documentation. Before it answers, it checks whether the information it found is any good. If the documentation doesn't cover a question, it searches the web, and it says when it can't find an answer at all.
 
 ## Why I built it
 
@@ -22,7 +22,7 @@ I've written documentation for cloud key management products, so I know the subj
 5. **Trim** each useful chunk down to the sentences that actually help.
 6. **Answer** with numbered references to the sources.
 
-The design is based on the Corrective RAG research paper (Yan et al., 2024), which grades the evidence, trims it, and falls back to a web search. I added the second search of the documentation, so the system tries to fix a poor search before it goes to the web.
+The design combines two descriptions of Corrective RAG. The research paper (Yan et al., 2024) grades the evidence, trims it, and falls back to a web search. Naresh B A's article "Beyond Vanilla RAG" describes CRAG as fixing the search itself, by rewriting the question and using keyword or hybrid search. I do both: the system searches the documentation again first, and goes to the web only if that still isn't enough.
 
 **Built with:** Python, LangChain, LangGraph, LanceDB, and OpenAI models.
 
@@ -144,5 +144,7 @@ I didn't tune the system to these test questions, so the score reflects how it a
 
 - Documentation: Google Cloud, [Cloud Key Management Service documentation](https://docs.cloud.google.com/kms/docs), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Method: Yan et al., "Corrective Retrieval Augmented Generation," 2024.
+- CRAG as fixing the search: Naresh B A, ["Beyond Vanilla RAG: The 7 Modern RAG Architectures Every AI Engineer Must Know"](https://medium.com/@phoenixarjun007/beyond-vanilla-rag-the-7-modern-rag-architectures-every-ai-engineer-must-know-af18679f5108), Medium.
+- Hybrid retrieval and CRAG overview: Atlan, ["12 Advanced RAG Techniques"](https://atlan.com/know/advanced-rag-techniques/).
 
 This is a personal project and isn't affiliated with or endorsed by Google.
